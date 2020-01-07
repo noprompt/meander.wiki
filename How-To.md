@@ -34,3 +34,15 @@ Please add your own tips and tricks!
          {& (m/seqable [!ks !vs] ...)}
          [!ks !vs])
 ```
+
+## Webscrape HTML
+
+Use a library like `hickory` to parse the HTML into data structures, then you can match either the DOM or hiccup. `$` is a convenient way to search for matches in sub-trees.
+
+```clojure
+(m/search (fetch-as-hiccup company-directory-page)
+  (m/$ [:div {:class "directory-tables"}
+        . _ ...
+        [:h3 _ ?department & _]])
+  ?department)
+```

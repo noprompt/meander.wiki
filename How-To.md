@@ -1,4 +1,4 @@
-# How To...
+Please add your own tips and tricks!
 
 ## Reuse subpatterns in other patterns
 
